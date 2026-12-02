@@ -1,4 +1,4 @@
-import { formatCurrency } from "./bill"
+import { formatCurrency, splitBill } from "./bill"
 
 describe("Função formatCurrency", () => {
 
@@ -15,3 +15,7 @@ describe("Função formatCurrency", () => {
     })
 
 })
+
+test("divide 100 para 3 pessoas", ()=>{
+    expect(splitBill(100, 3)).toBeCloseTo(33.33);
+}) 
