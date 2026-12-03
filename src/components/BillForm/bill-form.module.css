@@ -1,0 +1,71 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+}
+
+.cardInput {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.input {
+  padding: 10px 12px;
+  font-size: 18px;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+}
+
+.tips {
+  display: flex;
+  gap: 8px;
+}
+
+.tip,
+.active {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid #15803d;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tip {
+  background-color: #ffffff;
+  color: #166534;
+}
+
+.active {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 16px;
+  background-color: #dcfce7;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.alert {
+  margin-top: 12px;
+  padding: 16px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-weight: 600;
+}
