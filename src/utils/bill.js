@@ -19,3 +19,19 @@ export function splitBill(total, people) {
 
     return result;
 }
+
+export function getSumary(total, people, percent) {
+    const totalWithTip = addTip(total, percent)
+
+    const individualBill = splitBill(totalWithTip, people)
+
+    return {
+        total: totalWithTip,
+        share: individualBill,
+    };
+
+    // console.log(totalWithTip, individualBill);
+    
+}
+
+// getSumary(2000, 4, 10)
