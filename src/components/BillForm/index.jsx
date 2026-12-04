@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-import { formatCurrency, addTip } from "../../utils/bill"
+import { formatCurrency, addTip, getBillError } from "../../utils/bill"
 
 import styles from "./bill-form.module.css"
 
@@ -13,6 +13,8 @@ export default function BillForm() {
         Math.max(0, Number(total)),
         Number(percent)
     )
+
+    const error = getBillError(total, people)
 
     const summary = {
         total: totalWithTip,
@@ -81,7 +83,11 @@ export default function BillForm() {
                 </button>
             </div>
 
-            <div className={styles.result}>
+            {
+                error != "" ? (
+                    <p className={styles.alert}>{error}</p>
+                ) : (
+   <div className={styles.result}>
                 <p>
                     Total com gorjeta{" "}
                     <strong>{formatCurrency(summary.total)}</strong>
@@ -92,6 +98,10 @@ export default function BillForm() {
                     <strong>{formatCurrency(summary.share)}</strong>
                 </p>
             </div>
+                )
+            }
+
+         
         </section>
     )
 }
