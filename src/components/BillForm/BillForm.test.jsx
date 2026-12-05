@@ -39,3 +39,31 @@ test("com tudo certo, nenhum aviso aparece", async () => {
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument()
 })
+
+
+test("sem gorjeta, o total é o valor da conta", async () => {
+    render(<BillForm />);
+
+    await userEvent.type(screen.getByLabelText("Valor da conta"), "500")
+    await userEvent.click(screen.getByRole("button", { name: "0%" }));
+
+    expect(screen.getByText("R$ 500,00")).toBeInTheDocument();
+})
+
+test("o total é o valor da conta adicionado em 10%", async () => {
+    render(<BillForm />);
+
+    await userEvent.type(screen.getByLabelText("Valor da conta"), "500")
+    await userEvent.click(screen.getByRole("button", { name: "10%" }));
+
+    expect(screen.getByText("R$ 550,00")).toBeInTheDocument();
+})
+
+test("o total é o valor da conta adicionado em 15%", async () => {
+    render(<BillForm />);
+
+    await userEvent.type(screen.getByLabelText("Valor da conta"), "500")
+    await userEvent.click(screen.getByRole("button", { name: "15%" }));
+
+    expect(screen.getByText("R$ 575,00")).toBeInTheDocument();
+})
