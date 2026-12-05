@@ -83,25 +83,23 @@ export default function BillForm() {
                 </button>
             </div>
 
-            {
-                error != "" ? (
-                    <p className={styles.alert}>{error}</p>
-                ) : (
-   <div className={styles.result}>
-                <p>
-                    Total com gorjeta{" "}
-                    <strong>{formatCurrency(summary.total)}</strong>
+            {error !== "" ? (
+                <p className={styles.alert} role="alert">
+                    {error}
                 </p>
+            ) : (
+                <div className={styles.result}>
+                    <p>
+                        Total com gorjeta{" "}
+                        <strong>{formatCurrency(summary.total)}</strong>
+                    </p>
 
-                <p>
-                    Cada pessoa paga{" "}
-                    <strong>{formatCurrency(summary.share)}</strong>
-                </p>
-            </div>
-                )
-            }
-
-         
+                    <p>
+                        Cada pessoa paga{" "}
+                        <strong>{formatCurrency(summary.share)}</strong>
+                    </p>
+                </div>
+            )}
         </section>
     )
 }

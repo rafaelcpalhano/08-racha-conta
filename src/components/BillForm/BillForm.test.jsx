@@ -17,3 +17,25 @@ test("divide a conta digitada entre duas pessoas", async () => {
 
     expect(screen.getByText("R$ 110,00")).toBeInTheDocument();
 })
+
+test("avisa quando não tem ninguém para dividir", async () => {
+    render(<BillForm />)
+
+    await userEvent.type(screen.getByLabelText("Valor da conta"), "90");
+
+    await userEvent.clear(screen.getByLabelText("Pessoas"));
+
+    await userEvent.type(screen.getByLabelText("Pessoas"), "0");
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+    "Informe pelo menos uma pessoa"
+)
+})
+
+test("com tudo certo, nenhum aviso aparece", async () => {
+    render(<BillForm />);
+
+    await userEvent.type(screen.getByLabelText("Valor da conta"), "400");
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+})
